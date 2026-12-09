@@ -1,0 +1,26 @@
+name: import-site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch-and-fix
+        run: |
+          set -euo pipefail
+          base=https://hagag-law-aswan.surge.sh
+          for p in index.html privacy.html sitemap.xml style.css app.js favicon.svg js/scales.js fonts/kufi-bold.woff fonts/kufi-med.woff fonts/naskh-semi.woff fonts/naskh.woff img/aswan.webp img/aswan-sm.webp img/columns.webp img/columns-sm.webp img/hero.webp img/hero-sm.webp img/hero.jpg img/hero-me.webp img/library.webp img/library-sm.webp img/portrait.webp img/portrait-sm.webp img/portrait-sq.webp; do
+            mkdir -p "$(dirname "$p")"
+            curl -fsSL "$base/$p" -o "$p"
+          done
+          rm -f 1-robots.txt 2-index.html 3-privacy.html 4-style.css 5-app.js 6-favicon.svg 7-sitemap.xml
+          sed -i 's|https://hagag-law-aswan.surge.sh|https://mhego12345-eng.github.io|g' index.html privacy.html sitemap.xml
+          sed -i 's|<h1>محامي في أسوان، <em>يقف معاك</em> في قضيتك بوضوح وجدّية</h1>|<h1>بقف في القاعة وأنا <em>عارف كل سطر في ملفك</em>.</h1>|' index.html
+          printf 'User-agent: *\nAllow: /\nSitemap: https://mhego12345-eng.github.io/sitemap.xml\n' > robots.txt
+          git config user.name "site-import"
+          git config user.email "m.hego12345@gmail.com"
+          git add -A
+          git commit -m "استيراد ملفات الموقع وتحديث العنوان" || echo "nothing to commit"
+          git push

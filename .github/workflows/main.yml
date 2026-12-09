@@ -11,7 +11,7 @@ jobs:
         run: |
           set -euo pipefail
           base=https://hagag-law-aswan.surge.sh
-          for p in index.html privacy.html sitemap.xml style.css app.js favicon.svg js/scales.js fonts/kufi-bold.woff fonts/kufi-med.woff fonts/naskh-semi.woff fonts/naskh.woff img/aswan.webp img/aswan-sm.webp img/columns.webp img/columns-sm.webp img/hero.webp img/hero-sm.webp img/hero.jpg img/hero-me.webp img/library.webp img/library-sm.webp img/portrait.webp img/portrait-sm.webp img/portrait-sq.webp; do
+          for p in index.html privacy.html sitemap.xml style.css app.js favicon.svg js/scales.js fonts/kufi-bold.woff fonts/kufi-med.woff fonts/naskh-semi.woff fonts/naskh.woff img/aswan.webp img/aswan-sm.webp img/hero.webp img/hero-sm.webp img/hero.jpg img/hero-me.webp img/library.webp img/library-sm.webp img/portrait.webp img/portrait-sm.webp img/portrait-sq.webp; do
             mkdir -p "$(dirname "$p")"
             curl -fsSL "$base/$p" -o "$p"
           done

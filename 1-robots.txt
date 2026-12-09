@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhego12345-eng.github.io/sitemap.xml
